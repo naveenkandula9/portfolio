@@ -200,7 +200,7 @@ export default function Page() {
                   href={DATA.contact.social.email.url}
                   className="text-blue-500 hover:underline"
                 >
-                  ayyappachowdarykandula@gmail.com
+                  naveenchowdarykandula@gmail.com
                 </Link>{" "}
                 and I&apos;ll respond whenever I can. I will ignore all
                 soliciting.

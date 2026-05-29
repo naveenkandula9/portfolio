@@ -6,7 +6,6 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { ChevronRightIcon } from "lucide-react";
-import Link from "next/link";
 import React from "react";
 
 interface ResumeCardProps {
@@ -18,6 +17,10 @@ interface ResumeCardProps {
   badges?: readonly string[];
   period: string;
   description?: string;
+  links?: readonly {
+    title: string;
+    href: string;
+  }[];
 }
 export const ResumeCard = ({
   logoUrl,
@@ -28,22 +31,25 @@ export const ResumeCard = ({
   badges,
   period,
   description,
+  links,
 }: ResumeCardProps) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-    if (description) {
-      e.preventDefault();
-      setIsExpanded(!isExpanded);
+  const handleToggle = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    if (!description) {
+      return;
     }
+
+    const target = e.target as HTMLElement;
+    if (target.closest("a")) {
+      return;
+    }
+
+    setIsExpanded(!isExpanded);
   };
 
   return (
-    <Link
-      href={href || "#"}
-      className="block cursor-pointer"
-      onClick={handleClick}
-    >
+    <div className="block">
       <Card className="flex">
         <div className="flex-none">
           <Avatar className="border size-12 m-auto bg-muted-background dark:bg-foreground">
@@ -56,7 +62,7 @@ export const ResumeCard = ({
           </Avatar>
         </div>
         <div className="flex-grow ml-4 items-center flex-col group">
-          <CardHeader>
+          <CardHeader onClick={handleToggle} className="cursor-pointer">
             <div className="flex items-center justify-between gap-x-2 text-base">
               <h3 className="inline-flex items-center justify-center font-semibold leading-none text-xs sm:text-sm">
                 {title}
@@ -103,8 +109,23 @@ export const ResumeCard = ({
               {description}
             </motion.div>
           )}
+          {links && links.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex"
+                >
+                  <Badge className="px-2 py-1 text-xs">{link.title}</Badge>
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </Card>
-    </Link>
+    </div>
   );
 };
